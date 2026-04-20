@@ -1,0 +1,62 @@
+
+
+GAME CONCEPT
+The game is a side-scrolling adventure where a character named **Zoe** moves through a vibrant world of food-themed obstacles. When Zoe reaches an obstacle, a specific sentence appears. The player must read the sentence aloud to trigger a nutritional "superpower" that clears the path.
+
+THE LEVELS & SENTENCES
+Store these level details in an array of objects:
+
+Level 1: The Energy Gate
+    Obstacle: A giant, sleepy Soda Monster blocking the road.
+    Sentence: "I choose the Sweet Potato for long-lasting energy!"
+    Reward: The monster shrinks; Zoe gets a speed boost.
+Level 2: The Muscle Bridge
+    Obstacle:A broken bridge that only repairs with protein.
+    Sentence: "Grilled Salmon builds my strong muscles!"
+    Reward: A bridge of salmon-colored planks appears.
+Level 3: The Glow Tunnel
+    Obstacle: A dark tunnel where you need glowing skin to see.
+    Sentence: "Avocados have healthy fats for glowing skin!"
+    Reward: The screen brightens (the Avocado acts as a torch).
+Level 4: The Final Boss
+    Obstacle: The Salt King (a giant bowl of instant noodles).
+    Sentence: "I avoid the Salty Trap! I drink water and eat fresh food!"
+    Reward: The Salt King melts away; Zoe reaches the Healthy Cafe.
+
+GAME STRUCTURE
+Progress Tracking: Use a variable called `currentLevel` to track progress.
+Level Display: Show the sentence for the current level clearly.
+Manual Progression: Do NOT automatically move to the next level. After correct pronunciation, display a "Next Level" button.
+Interaction: Only move to the next obstacle when the player clicks the button. Hide this button until the answer is correct.
+Completion: Only show the "Game Complete" screen after the final level (The Salt King).
+
+SCORING SYSTEM
+- Start with a score of 0.
+- Each correct pronunciation earns +25 points.
+- Display the score clearly on the screen.
+- Allow unlimited retries; incorrect pronunciation does not change the score.
+- Show the final score (out of 100) at the end.
+
+PROGRESS DISPLAY
+- Show Level indicator (Level 1 / Level 4).
+- Show a progress bar representing Zoe’s distance to the Healthy Cafe.
+
+SPEECH RECOGNITION
+Use the browser Web Speech API.
+
+Tolerance: Compare the spoken result with the target sentence and allow small differences. Accept the answer if similarity is approximately 80–90%.
+Microphone Design: Use a Push-To-Talk microphone system.
+Noise Reduction: Enable audio constraints (noiseSuppression, echoCancellation, autoGainControl).
+Handling: If speech is too short (less than 1.5 seconds), display: "Please speak clearly and try again."
+
+VISUAL & AUDIO DESIGN
+Background: A colorful, cartoonish world that changes from a bright road to a dark tunnel.
+Animations: Zoe walking; the Soda Monster shrinking; the bridge appearing; the Avocado torch effect.
+Feedback Messages: "Great choice! +25 points", "Try again!", "Please speak clearly."
+Sound Effects: Success chime when passing an obstacle and a "thump" sound if she hits an obstacle.
+
+TECHNICAL REQUIREMENTS
+- Output everything in ONE complete HTML file.
+- Use HTML, CSS, and JavaScript only.
+- Mobile-friendly design for students on phones or tablets.
+- Ensure the game waits for the user to click "Next Level" before moving Zoe to the next phase.
